@@ -1,0 +1,5 @@
+# DVA ZIP-level pipeline
+pandas>=2.0.0
+scikit-learn
+hdbscan
+geopandas

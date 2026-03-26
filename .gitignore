@@ -1,0 +1,19 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# SQLite DB — exceeds GitHub's 100 MB file limit; share via OneDrive/Drive or Git LFS
+dva.sqlite
+
+# National ZCTA shapefile folder — very large; teammates download TIGER/Line 2020 ZCTA5
+ZIP Shape Files/
+
+# Old / optional map exports — multi-GB; regenerate in QGIS from CSV + shapefile if needed
+*.geojson
+*.gpkg
+*.crdownload
