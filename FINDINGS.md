@@ -2,6 +2,8 @@
 
 Standalone findings text for merging into a graduate-level report. Numbers come from `data/processed/zip_quadrant_summary.csv` and `data/processed/zip_good_bad_summary.csv` produced by the pipeline (`build_zip_need_efficiency_table.py`, `export_zip_quadrant_and_scores.py`).
 
+**Update:** The pipeline now defaults to a **3×3** matrix (Low / Medium / High per axis) with tunable **`--scope`** and **`--efficiency-mode`** (see `README_PIPELINE.md`). Refresh counts in the prose below from your latest CSVs; the narrative still reflects an older **2×2** national run until you edit it.
+
 ---
 
 ## Findings

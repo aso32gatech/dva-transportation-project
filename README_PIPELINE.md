@@ -95,6 +95,30 @@ From Census CSVs for Step 1 only (Step 4 still expects `dva.sqlite` by default):
 python scripts/run_all_pipeline.py --from-csv
 ```
 
+### Need × efficiency matrix tuning (Step 5)
+
+Step 5 (`build_zip_need_efficiency_table.py`) assigns each ZCTA to a **2×2** or **3×3** cell (need × efficiency).
+
+| Flag | Meaning |
+|------|--------|
+| `--matrix-tiers 3` (default) | **Low / Medium / High** per axis. Cutoffs = **tertiles** (⅓ and ⅔ quantiles) among **non-zero** values. |
+| `--matrix-tiers 2` | Legacy **Low / High** only (“High” = top quartile among non-zero, `--high-q` default 0.75). |
+| `--efficiency-mode per_worker` (default) | Miles ÷ workers — spreads dense vs sparse areas. |
+| `--efficiency-mode raw` | NTD-allocated report miles only. |
+| `--efficiency-mode per_capita` | Miles ÷ population. |
+| `--scope pop_tertile` (default) | ZCTAs split into **three population tiers**; tertiles computed **within each tier**. Sparse tiers fall back to national cutoffs. |
+| `--scope national` | One set of cutoffs for the entire US (use if you want the older “everyone vs everyone” view). |
+
+**Defaults** are **`pop_tertile`** + **`per_worker`** + **3 tiers** — a reasonable balance for maps that don’t paint every large city the same color.
+
+To match the old national / raw-mile behavior:
+
+```bash
+python scripts/run_all_pipeline.py --scope national --efficiency-mode raw
+```
+
+`export_zip_quadrant_and_scores.py` still labels **Bad (underserved)** as **Low Efficiency / High Need** only.
+
 Outputs (key):
 - `data/processed/zip_need_efficiency_table.csv`
 - `data/processed/zip_quadrant_for_map.csv`

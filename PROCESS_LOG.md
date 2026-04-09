@@ -12,7 +12,7 @@ These are the active scripts under `scripts/`:
 | `prepare_zip_model_features.py` | Step 2: need features → `zip_model_features.csv` |
 | `run_hdbscan_zip_clusters.py` | Step 3: HDBSCAN on need features |
 | `build_zip_efficiency_access_from_stops.py` | Step 4: stop→ZCTA allocation + NTD metrics → `zip_efficiency_access_features.csv` |
-| `build_zip_need_efficiency_table.py` | Step 5: merge + 4 quadrants |
+| `build_zip_need_efficiency_table.py` | Step 5: merge + need×efficiency matrix (2×2 or 3×3; tunable scope & efficiency scaling) |
 | `export_zip_quadrant_and_scores.py` | Step 6: map-ready CSV + good/bad summary |
 | `run_all_pipeline.py` | One command: steps 1–6. Use `--from-csv` for Step 1 from Census CSVs only. |
 
@@ -44,11 +44,11 @@ These are the active scripts under `scripts/`:
 - **Out:** `data/processed/zip_efficiency_access_features.csv`
 - **Notes:** Stops from `dva.sqlite` → point-in-polygon to ZCTA (`tl_2020_us_zcta520.shp`); NTD metrics allocated by stop-share weights. Route-line geometry not in SQLite; proxy is stop-based.
 
-## Step 5 (done): Merge + quadrants
+## Step 5 (done): Merge + need × efficiency matrix
 
-- **Ran:** `build_zip_need_efficiency_table.py`
+- **Ran:** `build_zip_need_efficiency_table.py` (defaults: 3 tiers per axis, national tertiles among non-zero; flags: `--matrix-tiers`, `--scope`, `--efficiency-mode`).
 - **Out:** `zip_need_efficiency_table.csv`, `zip_quadrant_summary.csv`
-- **Notes:** “High” = top 25% among **non-zero** values for `need_metric` and `efficiency_metric` (not raw medians — many zeros).
+- **Notes:** Zeros → Low on that axis. Among positives: **3 tiers** = tertiles (⅓, ⅔); **2 tiers** = top quartile for High. Optional **`pop_tertile`** scope compares ZIPs within population-size peers; optional **`per_worker`** / **`per_capita`** efficiency scaling.
 
 ## Step 6 (done): Map-ready CSV + good/bad
 
